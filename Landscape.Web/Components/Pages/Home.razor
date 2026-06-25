@@ -1,7 +1,40 @@
 ﻿@page "/"
+@rendermode InteractiveServer
+@layout BlankLayout
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Sign In</PageTitle>
 
-<h1>Hello, world!</h1>
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card p-4" style="width: 100%; max-width: 360px;">
+        <h1 class="h4 mb-3 text-center">Sign In</h1>
 
-Welcome to your new app.
+        <EditForm Model="this" OnValidSubmit="HandleSubmit">
+            <div class="mb-3">
+                <label for="identifier" class="form-label">Username or Email</label>
+                <InputText id="identifier" class="form-control" @bind-Value="Identifier" />
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <InputText id="password" type="password" class="form-control" @bind-Value="Password" />
+            </div>
+
+            <div class="mb-3">
+                <label for="code" class="form-label">6-Digit Code</label>
+                <InputText id="code" class="form-control" maxlength="6" @bind-Value="Code" />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Sign In</button>
+        </EditForm>
+    </div>
+</div>
+
+@code {
+    private string? Identifier { get; set; }
+    private string? Password { get; set; }
+    private string? Code { get; set; }
+
+    private void HandleSubmit()
+    {
+    }
+}
